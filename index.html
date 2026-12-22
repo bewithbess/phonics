@@ -3,6 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
+<meta name="bwb-version" content="20261222103907">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -405,6 +406,13 @@ $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
 route();
 
 }
+</script>
+<script>
+(()=>{try{const cur=document.querySelector('meta[name="bwb-version"]').content;
+ fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
+  const m=t.match(/name="bwb-version" content="(\d+)"/);if(!m||m[1]===cur)return;
+  const k='bwb-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
+  location.replace(location.pathname+'?v='+m[1]+location.hash)}).catch(()=>{})}catch(e){}})();
 </script>
 </body>
 </html>
