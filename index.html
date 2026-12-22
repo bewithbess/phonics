@@ -218,6 +218,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-22 版本 2</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -363,7 +364,7 @@ const canEditP=Promise.all([use('artifact'),use('user')]).then(async([a,u])=>{if
 const fileInput=document.createElement('input');fileInput.type='file';fileInput.accept='audio/*,.mp3,.m4a,.wav,.aac';fileInput.hidden=true;document.body.appendChild(fileInput);
 
 /* ===== home practice page ===== */
-const OPEN=LESSONS.filter(x=>x.n<=(CFG.open||1));
+const OPEN=LESSONS;
 let L=OPEN[OPEN.length-1]||LESSONS[0],canUp=false;
 const AK=()=>'l'+L.n;
 const rAudio=()=>{const has=!!CFG.audio[AK()],a=$('#chantAudio');a.hidden=!has;if(has&&a.getAttribute('src')!==CFG.audio[AK()])a.src=CFG.audio[AK()];$('#chantTTS').hidden=has;
@@ -373,7 +374,7 @@ $('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.su
 $('#chantTitle').textContent='韻文：'+L.chantTitle;$('#chant').innerHTML=chantHTMLOf(L);
 mountQuiz($('#quizBox'),L,'phonics-home-l'+L.n+'-best',null,$('#best'));rAudio()};
 $('#hdr').onclick=e=>{const b=e.target.closest('[data-l]');if(b){location.hash='l'+b.dataset.l}};
-const route=()=>{const m=location.hash.match(/^#l(\d+)$/);const n=m?+m[1]:OPEN[OPEN.length-1].n;L=OPEN.find(x=>x.n===n)||OPEN[OPEN.length-1];render()};
+const route=()=>{const m=location.hash.match(/^#l(\d+)$/);const n=m?+m[1]:(+localStorage.getItem('bwb-ph-last-'+CODE)||1);L=OPEN.find(x=>x.n===n)||OPEN[0];try{localStorage.setItem('bwb-ph-last-'+CODE,L.n)}catch(e){}render()};
 addEventListener('hashchange',route);
 $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
 
@@ -394,7 +395,7 @@ $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
  if(!API)return;
  apiGet(CODE).then(r=>{if(!r||!r.ok){localStorage.removeItem('bwb-code');ask();err.textContent='這個代號已經不能用了，請問 Bess 老師';return}
   const before=CFG.open,o=apply(r);let redraw=false;
-  if(o!==before){CFG.open=o;redraw=true}
+  
   const x=r.progress;if(x&&x.v===1&&(x.at||0)>(PS.at||0)){PS=x;try{localStorage.setItem(PK,JSON.stringify(PS))}catch(e){}redraw=true}
   else if((PS.at||0)>((x&&x.at)||0))savePS();
   if(redraw)location.reload();
