@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261223060029">
+<meta name="bwb-version" content="20261223070745">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -196,7 +196,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .login .err{color:var(--bad);min-height:1.4em;font-weight:700;margin-bottom:6px}
 .me{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--mut)}
 .me b{background:var(--hl);color:var(--ink);padding:0 8px;font-family:var(--hand);font-size:20px;font-weight:400}
-.me button{border:0;background:none;padding:0;color:var(--mut);text-decoration:underline;font-size:14px}
+.me button.nm{border:0;background:var(--hl);color:var(--ink);padding:0 10px;font-family:var(--hand);font-size:20px;cursor:pointer;border-bottom:2px dashed var(--ink)}
 </style>
 </head>
 <body>
@@ -220,7 +220,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-23 版本 3</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-23 版本 4</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -372,7 +372,7 @@ const AK=()=>'l'+L.n;
 const rAudio=()=>{const has=!!CFG.audio[AK()],a=$('#chantAudio');a.hidden=!has;if(has&&a.getAttribute('src')!==CFG.audio[AK()])a.src=CFG.audio[AK()];$('#chantTTS').hidden=has;
 };
 const render=()=>{stopChant();
-$('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<b>${esc(localStorage.getItem('bwb-name')||CODE)}</b><button class="swap" type="button">換人</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
+$('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<button class="swap nm" type="button" title="點名字可以換人">${esc(localStorage.getItem('bwb-name')||CODE)}</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
 $('#chantTitle').textContent='韻文：'+L.chantTitle;$('#chant').innerHTML=chantHTMLOf(L);
 mountQuiz($('#quizBox'),L,'phonics-home-l'+L.n+'-best',null,$('#best'));rAudio()};
 $('#hdr').onclick=e=>{const b=e.target.closest('[data-l]');if(b){location.hash='l'+b.dataset.l}};
@@ -392,7 +392,7 @@ $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
    const x=r.progress;if(x&&x.v===1){let loc=null;try{loc=JSON.parse(localStorage.getItem('bwb-ph-p-'+c))}catch(e){}if(!loc||(x.at||0)>(loc.at||0))localStorage.setItem('bwb-ph-p-'+c,JSON.stringify(x))}
    location.reload()}catch(e){err.textContent='連不上網路，請稍後再試';go.disabled=false;go.textContent='開始'}}
  go.addEventListener('click',login);inp.addEventListener('keydown',e=>{if(e.key==='Enter')login()});
- document.addEventListener('click',e=>{if(e.target.closest('.swap')&&confirm('要換成別的學生嗎？')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
+ document.addEventListener('click',e=>{if(e.target.closest('.swap')&&confirm('要換成別的學生嗎？\n（換人後要重新輸入學生代號）')){localStorage.removeItem('bwb-code');localStorage.removeItem('bwb-name');location.reload()}});
  if(!CODE){ask();return}
  if(!API)return;
  apiGet(CODE).then(r=>{if(!r||!r.ok){localStorage.removeItem('bwb-code');ask();err.textContent='這個代號已經不能用了，請問 Bess 老師';return}
