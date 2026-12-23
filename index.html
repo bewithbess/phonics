@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261222103907">
+<meta name="bwb-version" content="20261223060029">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,6 +64,7 @@ button:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .board{display:flex;gap:.16em;font-size:clamp(64px,13vw,128px)}
 .board.sm{font-size:clamp(48px,9vw,72px)}
 .lessons{display:flex;gap:8px;overflow-x:auto;max-width:1240px;margin:18px auto 0;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.55) rgb(255 255 255/.12)}
+.lessons button.lk{opacity:.45;cursor:not-allowed;border-style:dashed}
 .lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:rgb(255 255 255/.55);border-radius:4px}.lessons::-webkit-scrollbar-track{background:rgb(255 255 255/.12);border-radius:4px}
 .lessons button{flex:none;border:1px solid rgb(255 255 255/.45);background:none;color:#fff;border-radius:12px;padding:7px 14px;text-align:left;min-height:44px;line-height:1.3}
 .lessons button.on{background:#fff;color:#18204a;border-color:#fff}
@@ -219,7 +220,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-22 版本 2</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-23 版本 3</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -371,11 +372,11 @@ const AK=()=>'l'+L.n;
 const rAudio=()=>{const has=!!CFG.audio[AK()],a=$('#chantAudio');a.hidden=!has;if(has&&a.getAttribute('src')!==CFG.audio[AK()])a.src=CFG.audio[AK()];$('#chantTTS').hidden=has;
 };
 const render=()=>{stopChant();
-$('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<b>${esc(localStorage.getItem('bwb-name')||CODE)}</b><button class="swap" type="button">換人</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
+$('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<b>${esc(localStorage.getItem('bwb-name')||CODE)}</b><button class="swap" type="button">換人</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
 $('#chantTitle').textContent='韻文：'+L.chantTitle;$('#chant').innerHTML=chantHTMLOf(L);
 mountQuiz($('#quizBox'),L,'phonics-home-l'+L.n+'-best',null,$('#best'));rAudio()};
 $('#hdr').onclick=e=>{const b=e.target.closest('[data-l]');if(b){location.hash='l'+b.dataset.l}};
-const route=()=>{const m=location.hash.match(/^#l(\d+)$/);const n=m?+m[1]:(+localStorage.getItem('bwb-ph-last-'+CODE)||1);L=OPEN.find(x=>x.n===n)||OPEN[0];try{localStorage.setItem('bwb-ph-last-'+CODE,L.n)}catch(e){}render()};
+const route=()=>{const m=location.hash.match(/^#l(\d+)$/);const n=m?+m[1]:(+localStorage.getItem('bwb-ph-last-'+CODE)||1);L=OPEN.find(x=>x.n===n&&x.n<=(CFG.open||1))||OPEN.filter(x=>x.n<=(CFG.open||1)).pop()||OPEN[0];try{localStorage.setItem('bwb-ph-last-'+CODE,L.n)}catch(e){}render()};
 addEventListener('hashchange',route);
 $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
 
@@ -396,7 +397,7 @@ $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
  if(!API)return;
  apiGet(CODE).then(r=>{if(!r||!r.ok){localStorage.removeItem('bwb-code');ask();err.textContent='這個代號已經不能用了，請問 Bess 老師';return}
   const before=CFG.open,o=apply(r);let redraw=false;
-  
+  if(o!==before){CFG.open=o;redraw=true}
   const x=r.progress;if(x&&x.v===1&&(x.at||0)>(PS.at||0)){PS=x;try{localStorage.setItem(PK,JSON.stringify(PS))}catch(e){}redraw=true}
   else if((PS.at||0)>((x&&x.at)||0))savePS();
   if(redraw)location.reload();
