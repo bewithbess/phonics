@@ -41,7 +41,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225163729">
+<meta name="bwb-version" content="20261225164114">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -85,7 +85,8 @@ button:focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .tile{display:inline-grid;place-items:center;width:1.25em;height:1.4em;border:0;border-radius:.16em;background:var(--tile);color:var(--c);font-family:Andika,sans-serif;font-weight:700;line-height:1;box-shadow:0 .05em 0 var(--line),0 .1em .28em rgb(0 0 0/.14);transition:transform .2s,background .2s}
 .tile.v,.va{color:var(--v)}
 .tile.dg{width:auto;min-width:1.25em;padding:0 .14em;color:var(--dgc)}
-.tile.wide{width:auto;min-width:1.25em;padding:0 .14em}
+.tile.wide{width:auto;min-width:1.25em;padding:0 .14em;white-space:nowrap}
+.mouth .tile,.htop .tile{flex:none}
 .vd{color:var(--dgc)}
 .tile.se{color:var(--mut);opacity:.5}
 .vs{color:var(--mut);opacity:.6}
@@ -315,7 +316,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 25</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 26</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
