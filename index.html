@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<script>/* test-mode */
+<script>/* test-mode */window.__BWB_API='https://script.google.com/macros/s/AKfycbzEyL2oTir7Ul3Wtd3F0OERt77FLhVEJJZ-EvzaticrCbPjVWAJuzSGQ8edeOrO1Ulj/exec';
 (function(){
  var T=/測試/;
  function isT(){try{return T.test(localStorage.getItem('bwb-name')||'')}catch(e){return false}}
@@ -11,7 +11,19 @@
   Object.keys(localStorage).forEach(function(k){
    if(k==='bwb-queue'||k==='bwb-ph-queue'||(c&&(k.indexOf('bwb-p-'+c)===0||k.indexOf('bwb-ph-p-'+c)===0||k==='bwb-bee-'+c)))localStorage.removeItem(k)});
  }catch(e){}}
- var F=window.fetch;if(!F)return;
+ var F=window.fetch;
+ if(/[?&]reset\b/.test(location.search)){
+  var A0=window.__BWB_API||'',c0=localStorage.getItem('bwb-code')||'',n0=localStorage.getItem('bwb-name')||c0,CU=c0.toUpperCase();
+  var done0=function(){location.replace(location.pathname+location.hash)};
+  if(!c0){alert('請先用要清除的學生代號登入，再打開這個網址。');done0()}
+  else if(!confirm('要清除「'+n0+'」的所有練習紀錄嗎？\n文法、Phonics 和小B拍立得牆都會從零開始，其他裝置打開後也會跟著清空。\n（試算表「練習紀錄」裡已經有的列要自己刪）'))done0();
+  else{try{Object.keys(localStorage).forEach(function(k){if(k==='bwb-queue'||k==='bwb-ph-queue'||k.indexOf('bwb-p-'+c0)===0||k.indexOf('bwb-ph-p-'+c0)===0||k.indexOf('bwb-p-'+CU)===0||k.indexOf('bwb-ph-p-'+CU)===0||k==='bwb-bee-'+c0||k==='bwb-bee-'+CU)localStorage.removeItem(k)})}catch(e){}
+   var now=Date.now(),post=function(o){return F?F(A0,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).catch(function(){}):Promise.resolve()};
+   if(!A0){alert('已清除這台裝置的紀錄。');done0()}
+   else Promise.all([post({action:'save',code:c0,progress:{v:1,at:now,L:{},wrong:{}}}),post({site:'phonics',action:'save',code:c0,progress:{v:1,at:now,best:{},m:{}}}),post({site:'bee',action:'save',code:c0,progress:{v:1,at:now,g:0,p:0,pick:'happy',seen:['happy']}})]).then(function(){alert('「'+n0+'」的紀錄已經清除。');done0()});
+  }
+ }
+ if(!F)return;
  window.fetch=function(u,o){
   var url=String(u&&u.url||u||'');
   if(url.indexOf('script.google.com')<0)return F.apply(this,arguments);
@@ -26,7 +38,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225141456">
+<meta name="bwb-version" content="20261225141910">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -297,7 +309,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 12</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 13</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
