@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225101509">
+<meta name="bwb-version" content="20261225101733">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -196,6 +196,8 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .hcard b{font-size:22px;color:var(--v,#b5405a)}
 .hcard p{margin:4px 0 0;font-size:15px;line-height:1.55}
 .hcard.heard{background:#f3f9ef}
+.exw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.exw .chip{font-family:var(--hand);font-size:22px;font-weight:400;min-height:40px;padding:4px 12px}
 .hsub{font-size:18px;font-weight:700;margin:6px 0 0;justify-self:start}
 .cboard{display:flex;gap:.16em;font-size:clamp(52px,10vw,84px)}
 .cboard .tile{cursor:pointer}
@@ -407,11 +409,12 @@ let MODE='snd';
 const MODES=[['snd','發音卡'],['quiz','10 題練習'],['chain','換字遊戲'],['dict','聽寫']];
 const rModes=()=>{$('#modes').innerHTML=MODES.map(([k,t])=>`<button data-mode="${k}" class="${k===MODE?'on':''}">${t}</button>`).join('')};
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;stopSound();rModes();rMode()};
+const EXW={"1|/æ/|a": "cat hat map", "2|/ɛ/|e": "bed pen ten", "2|/ɪ/|i": "pig sit six", "3|/ɑ/|o": "dog hot box", "3|/ʌ/|u": "cup sun bug", "3|/k/|ck": "duck back sock", "3|/f/|ff": "off puff", "3|/ɫ/|ll": "bell hill doll", "3|/s/|ss": "kiss mess boss", "4|/ʃ/|sh": "ship fish shop", "4|/tʃ/|ch": "chip lunch rich", "4|/θ/ /ð/|th": "thin this bath", "4|/w/|wh": "when which whip", "4|/ŋ/|ng": "ring sing king", "4|/ŋk/|nk": "pink bank junk", "5|l 組|bl": "black flag clap", "5|r 組|fr": "frog crab trip", "5|s 組|st": "stop spin swim", "5|/nd/|nd": "hand sand pond", "5|/mp/|mp": "jump lamp camp", "5|/st/|st": "fast best nest", "5|/nt/|nt": "tent went hunt", "5|/ft/|ft": "gift left soft", "6|/eɪ/|a_e": "cake game gate", "6|/aɪ/|i_e": "bike kite time", "6|/oʊ/|o_e": "home rope nose", "6|/juː/|u_e": "cube cute tube", "6|/iː/|e_e": "these", "7|/iː/|e": "he me she", "7|/oʊ/|o": "go no so", "7|/aɪ/|i": "hi I", "7|/aɪ/|y": "my fly sky", "7|/i/|y": "happy baby funny", "7|/j/|y-": "yes yell yum", "8|/eɪ/|ai": "rain tail wait", "8|/eɪ/|ay": "day play say", "8|/iː/|ee": "see tree sheep", "8|/iː/|ea": "eat sea leaf"};
 const sndAll=L=>[...(L.mouth||[]),...((L.rule&&L.rule.cards)||[])].filter(m=>m.ipa&&/[\/]|組/.test(m.ipa));
 const sndCards=L=>{const a=sndAll(L);return a.length&&a.every(m=>PAUD[m.ipa])?a:[]};
 const rSnd=box=>{const cs=sndCards(L);if(!cs.length){box.innerHTML='<div class="qcard"><p>這一堂的發音卡還在準備中，先去做 10 題練習吧！</p></div>';return}
  const heard=new Set();
- box.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 發音卡</b><span class="qc">0 / ${cs.length}</span></div><div class="qcard" style="justify-items:stretch;align-content:start"><p class="qtype" style="margin:0">點方塊或按鈕聽發音，跟著唸三次。每張都聽過就完成了！</p><div class="hcards">${cs.map((m,i)=>`<div class="hcard" data-i="${i}"><span class="tile ${m.c||tcls(m.v)}${String(m.v).length>1?' wide':''}" data-say="${esc(m.ipa)}">${esc(m.v)}</span><div><b>${esc(m.ipa)}</b>${mouthBtns(m.ipa)}<p>${esc(m.tip||'')}</p></div></div>`).join('')}</div><p class="fb" id="sndFb"></p></div>`;
+ box.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 發音卡</b><span class="qc">0 / ${cs.length}</span></div><div class="qcard" style="justify-items:stretch;align-content:start"><p class="qtype" style="margin:0">點方塊或按鈕聽發音，跟著唸三次。每張都聽過就完成了！</p><div class="hcards">${cs.map((m,i)=>`<div class="hcard" data-i="${i}"><span class="tile ${m.c||tcls(m.v)}${String(m.v).length>1?' wide':''}" data-say="${esc(m.ipa)}">${esc(m.v)}</span><div><b>${esc(m.ipa)}</b>${mouthBtns(m.ipa)}<p>${esc(m.tip||'')}</p>${(EXW[L.n+'|'+m.ipa+'|'+m.v]||'').split(' ').filter(Boolean).length?`<div class="exw"><span>例字：</span>${EXW[L.n+'|'+m.ipa+'|'+m.v].split(' ').map(w=>`<button class="chip" data-say="${w}">${w}</button>`).join('')}</div>`:''}</div></div>`).join('')}</div><p class="fb" id="sndFb"></p></div>`;
  box.onclick=e=>{const t=e.target.closest('[data-say]');if(!t)return;const c=t.closest('.hcard');if(!c)return;c.classList.add('heard');heard.add(c.dataset.i);box.querySelector('.qc').textContent=`${heard.size} / ${cs.length}`;
   if(heard.size===cs.length&&!box.dataset.done){box.dataset.done=1;const fb=box.querySelector('#sndFb');fb.className='fb right';fb.textContent='每個音都聽過了，很棒！記得跟著唸喔！';homeLog('發音卡',cs.length,cs.length,[])}}};
 const rChain=box=>{const ch=words(L.chain||'');if(ch.length<2){box.innerHTML='<div class="qcard"><p>這一堂沒有換字遊戲。</p></div>';return}
