@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225103505">
+<meta name="bwb-version" content="20261225103739">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -504,7 +504,7 @@ window.__beeField='p';window.__beePoints=()=>{let t=0;Object.values(PS.best||{})
 
 /* bee-wall */
 (()=>{
-const BEE_LOOKS=[['happy','開心小B',0],['wink','眨眼小B',3],['laugh','大笑小B',8],['shy','害羞小B',15],['scared','嚇一跳小B',25],['music','耳機小B',40],['cap','小學生小B',60],['grad','畢業小B',90]];
+const BEE_LOOKS=[['happy','開心小B',0],['wink','眨眼小B',3],['laugh','大笑小B',8],['shy','害羞小B',15],['scared','嚇一跳小B',25],['music','耳機小B',40],['excited','興奮小B',60],['school','小學生小B',90]];
 const K='#2b2a38';
 const beeSVG=k=>{const st=`stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
  if(k==='lock')return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 24C79 24 92 44 92 64C92 84 74 91 50 91C26 91 8 84 8 64C8 44 21 24 50 24Z" fill="${K}" opacity=".22"/><path d="M52 25q-1-8 3-13" ${st} opacity=".3"/><text x="50" y="72" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="sans-serif">?</text></svg>`;
@@ -514,17 +514,18 @@ const beeSVG=k=>{const st=`stroke="${K}" stroke-width="2.4" fill="none" stroke-l
  if(k==='shy'){eyes=`<path d="M33 58q4 3 8 0M59 58q4 3 8 0" ${st}/>`;mouth=`<path d="M47 68q3 2 6 0" ${st}/>`;blush=`<ellipse cx="25" cy="66" rx="9" ry="6" fill="#ff8fa3"/><ellipse cx="75" cy="66" rx="9" ry="6" fill="#ff8fa3"/><path d="M20 63l4 5M25 62l4 5M71 62l4 5M76 63l4 5" stroke="#d9667c" stroke-width="1.6" stroke-linecap="round"/>`}
  if(k==='scared'){eyes=`<circle cx="37" cy="56" r="6.5" fill="#fff" stroke="${K}" stroke-width="2.4"/><circle cx="63" cy="56" r="6.5" fill="#fff" stroke="${K}" stroke-width="2.4"/><circle cx="37" cy="57" r="2.6" fill="${K}"/><circle cx="63" cy="57" r="2.6" fill="${K}"/>`;mouth=`<ellipse cx="50" cy="71" rx="4.5" ry="5.5" fill="${K}"/>`;blush=`<circle cx="24" cy="68" r="5" fill="#ffa3b3" opacity=".7"/><circle cx="76" cy="68" r="5" fill="#ffa3b3" opacity=".7"/>`;extra=`<path d="M82 34q-4 7 0 10q4-3 0-10z" fill="#b9d3ff" stroke="${K}" stroke-width="1.8"/><path d="M6 38l7 4M9 28l6 6M94 46l-6 2" ${st}/><path d="M31 45q6-5 12-1M57 44q6-4 12 1" ${st} stroke-width="2"/>`}
  if(k==='music'){top=`<path d="M11 60Q11 16 50 16Q89 16 89 60" ${st} stroke-width="4.5"/><rect x="4" y="52" width="13" height="22" rx="6" fill="#d3b2f3" stroke="${K}" stroke-width="2.2"/><rect x="83" y="52" width="13" height="22" rx="6" fill="#d3b2f3" stroke="${K}" stroke-width="2.2"/><circle cx="10.5" cy="63" r="2.5" fill="#fff" opacity=".7"/><circle cx="89.5" cy="63" r="2.5" fill="#fff" opacity=".7"/>`}
- if(k==='cap'){top=`<path d="M21 40Q21 15 50 15Q79 15 79 40Z" fill="#ffd23f" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M27 33q23-6 46 0" stroke="#e0a800" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M13 42Q50 30 87 42Q50 50 13 42Z" fill="#ffd23f" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>`}
- if(k==='grad'){top=`<path d="M50 9l36 12-36 12-36-12z" fill="${K}"/><path d="M30 26v8q20 8 40 0v-8" fill="${K}"/><path d="M86 21v16" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><circle cx="86" cy="39" r="3.2" fill="#ffd23f"/>`;eyes=`<path d="M32 58q5-6 10 0M58 58q5-6 10 0" ${st} stroke-width="2.8"/>`}
+ if(k==='excited'){const star=(x,y)=>`<path d="M${x} ${y-7}l2.2 4.8 5.2.6-3.9 3.6 1.1 5.1-4.6-2.6-4.6 2.6 1.1-5.1-3.9-3.6 5.2-.6z" fill="${K}"/>`;eyes=star(37,57)+star(63,57);mouth=`<path d="M40 65h20q0 13-10 13t-10-13z" fill="${K}"/><path d="M44 73q6 4 12 0" fill="#ff8fa3"/>`;extra=`<path d="M10 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM88 26l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6zM93 52l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#ffd23f" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/>`}
+ if(k==='school'){top=`<path d="M29 31Q29 9 50 9Q71 9 71 31Z" fill="#ffd23f" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M30 25q20-4 40 0" stroke="#e0a800" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="31" rx="33" ry="6" fill="#ffd23f" stroke="${K}" stroke-width="2.2"/><circle cx="50" cy="9" r="2.6" fill="#ffd23f" stroke="${K}" stroke-width="1.6"/>`;extra=`<rect x="58" y="72" width="16" height="11" rx="2" fill="#fff" stroke="${K}" stroke-width="1.8" transform="rotate(-6 66 77)"/><text x="66" y="81" text-anchor="middle" font-size="8" font-weight="700" fill="#c2412f" font-family="sans-serif" transform="rotate(-6 66 77)">B</text>`;eyes=`<path d="M32 58q5-6 10 0M58 58q5-6 10 0" ${st} stroke-width="2.8"/>`}
  const sp=`<path d="M52 25q-1-8 3-13" ${st}/><path d="M55 13c4-8 14-9 17-7c-2 8-11 11-17 7z" fill="#8fdcc0" stroke="${K}" stroke-width="2"/><path d="M53 16c-4-6-11-6-13-4c2 6 8 7 13 4z" fill="#b6ead2" stroke="${K}" stroke-width="2"/>`;
- const front=(k==='cap'||k==='music'),sprout=(k==='grad'||front)?'':sp;
+ const front=(k==='music'),sprout=(k==='school'||front)?'':sp;
  return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<path d="M53 27C82 27 95 47 95 67C95 87 77 94 53 94C29 94 11 87 11 67C11 47 24 27 53 27Z" fill="${K}" opacity=".15"/>${sprout}<path d="M50 24C79 24 92 44 92 64C92 84 74 91 50 91C26 91 8 84 8 64C8 44 21 24 50 24Z" fill="#fffdf7" stroke="${K}" stroke-width="2.2"/><path d="M50 29C74 29 86 46 86 63C86 80 71 86 50 86C29 86 14 80 14 63C14 46 26 29 50 29Z" fill="none" stroke="${K}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/>${blush}${eyes}${mouth}${top}${front?sp:''}${extra}</svg>`};
 const C=(typeof CODE!=='undefined'?CODE:'')||'',A=(typeof API!=='undefined'?API:'')||'';
 if(!C)return;
 const LK='bwb-bee-'+C;
 let BEE={v:1,at:0,g:0,p:0,pick:'happy',seen:['happy']};
 try{const r=JSON.parse(localStorage.getItem(LK));if(r&&r.v===1)BEE=Object.assign(BEE,r)}catch(e){}
-if(BEE.pick==='rain')BEE.pick='happy';
+if(['rain','cap','grad'].includes(BEE.pick))BEE.pick=BEE.pick==='grad'?'school':BEE.pick==='cap'?'excited':'happy';
+BEE.seen=(BEE.seen||[]).map(k=>k==='grad'?'school':k==='cap'?'excited':k);
 const total=()=>(+BEE.g||0)+(+BEE.p||0);
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(BEE))}catch(e){}};
 let pushT=null;
