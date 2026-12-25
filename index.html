@@ -1,9 +1,32 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<script>/* test-mode */
+(function(){
+ var T=/測試/;
+ function isT(){try{return T.test(localStorage.getItem('bwb-name')||'')}catch(e){return false}}
+ window.BWB_TEST=isT();
+ if(window.BWB_TEST){try{
+  var c=(localStorage.getItem('bwb-code')||'').toUpperCase();
+  Object.keys(localStorage).forEach(function(k){
+   if(k==='bwb-queue'||k==='bwb-ph-queue'||(c&&(k.indexOf('bwb-p-'+c)===0||k.indexOf('bwb-ph-p-'+c)===0||k==='bwb-bee-'+c)))localStorage.removeItem(k)});
+ }catch(e){}}
+ var F=window.fetch;if(!F)return;
+ window.fetch=function(u,o){
+  var url=String(u&&u.url||u||'');
+  if(url.indexOf('script.google.com')<0)return F.apply(this,arguments);
+  var post=o&&String(o.method||'').toUpperCase()==='POST';
+  if(post){if(window.BWB_TEST)return Promise.resolve(new Response('{"ok":true}',{headers:{'Content-Type':'application/json'}}));return F.apply(this,arguments)}
+  return F.apply(this,arguments).then(function(r){return r.json().then(function(j){
+   if(j&&T.test(j.name||'')){window.BWB_TEST=true;j.progress=null}
+   return new Response(JSON.stringify(j),{headers:{'Content-Type':'application/json'}})})});
+ };
+})();
+</script>
+
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225103739">
+<meta name="bwb-version" content="20261225110050">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -271,7 +294,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 6</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 7</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
