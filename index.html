@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225100205">
+<meta name="bwb-version" content="20261225100720">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -395,7 +395,7 @@ const rAudio=()=>{const has=!!CFG.audio[AK()],a=$('#chantAudio');a.hidden=!has;i
 const render=()=>{stopChant();
 $('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<button class="swap nm" type="button" title="點名字可以換人">${esc(localStorage.getItem('bwb-name')||CODE)}</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
 $('#chantTitle').textContent='韻文：'+L.chantTitle;$('#chant').innerHTML=chantHTMLOf(L);
-rModes();rMode();rAudio()};
+MODE=sndCards(L).length?'snd':'quiz';rModes();rMode();rAudio()};
 $('#hdr').onclick=e=>{const b=e.target.closest('[data-l]');if(b){location.hash='l'+b.dataset.l}};
 const route=()=>{const m=location.hash.match(/^#l(\d+)$/);const n=m?+m[1]:(+localStorage.getItem('bwb-ph-last-'+CODE)||1);L=OPEN.find(x=>x.n===n&&x.n<=(CFG.open||1))||OPEN.filter(x=>x.n<=(CFG.open||1)).pop()||OPEN[0];try{localStorage.setItem('bwb-ph-last-'+CODE,L.n)}catch(e){}render()};
 addEventListener('hashchange',route);
@@ -403,8 +403,8 @@ $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
 
 /* home extras: modes, sound cards, chain game, dictation */
 const homeLog=(act,s,n,wrong)=>{const r=n?s/n:1;logEvent({lesson:'發音 第 '+L.n+' 堂',act,score:r,stars:starsOf(r),wrong:wrong||[]})};
-let MODE='quiz';
-const MODES=[['quiz','10 題練習'],['snd','發音卡'],['chain','換字遊戲'],['dict','聽寫']];
+let MODE='snd';
+const MODES=[['snd','發音卡'],['quiz','10 題練習'],['chain','換字遊戲'],['dict','聽寫']];
 const rModes=()=>{$('#modes').innerHTML=MODES.map(([k,t])=>`<button data-mode="${k}" class="${k===MODE?'on':''}">${t}</button>`).join('')};
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;MODE=b.dataset.mode;stopSound();rModes();rMode()};
 const sndCards=L=>[...(L.mouth||[]),...((L.rule&&L.rule.cards)||[])].filter(m=>m.ipa&&PAUD[m.ipa]);
