@@ -41,7 +41,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225153139">
+<meta name="bwb-version" content="20261225153201">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -315,7 +315,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 19</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 20</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -608,7 +608,7 @@ const FIELD=window.__beeField,POINTS=window.__beePoints;
 let synced=!A;
 const tick=()=>{if(!POINTS)return;let p=0;try{p=POINTS()}catch(e){return}if(p!==BEE[FIELD]){BEE[FIELD]=p;push()}drawBtn();if(synced)checkNew()};
 drawBtn();
-if(A){fetch(A+'?site=bee&code='+encodeURIComponent(C)).then(r=>r.json()).then(r=>{const x=r&&r.progress;if(x&&x.v===1){const other=FIELD==='g'?'p':'g';BEE[other]=+x[other]||0;if((x.at||0)>(BEE.at||0)&&x.pick)BEE.pick=x.pick;BEE.seen=[...new Set([...(BEE.seen||[]),...(x.seen||[])])]}synced=true;tick()}).catch(()=>{synced=true;tick()})}
+if(A){fetch(A+'?site=bee&code='+encodeURIComponent(C)).then(r=>r.json()).then(r=>{const x=r&&r.progress;if(x&&x.v===1){const other=FIELD==='g'?'p':'g';BEE[other]=+x[other]||0;if((x.at||0)>(BEE.at||0)&&x.pick)BEE.pick=x.pick;BEE.seen=[...new Set([...(BEE.seen||[]),...(x.seen||[])])]}synced=true;tick();push()}).catch(()=>{synced=true;tick()})}
 tick();setInterval(tick,2500);
 })();
 /* /bee-wall */
