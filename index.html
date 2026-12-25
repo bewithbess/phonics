@@ -26,7 +26,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225110803">
+<meta name="bwb-version" content="20261225111722">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -240,6 +240,9 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .me{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--mut)}
 .me b{background:var(--hl);color:var(--ink);padding:0 8px;font-family:var(--hand);font-size:20px;font-weight:400}
 .me button.nm{border:0;background:var(--hl);color:var(--ink);padding:0 10px;font-family:var(--hand);font-size:20px;cursor:pointer;border-bottom:2px dashed var(--ink)}
+#hdr h1.hrow{flex-wrap:wrap;align-items:center;row-gap:4px;column-gap:14px}
+#hdr .hnm{font:400 .62em/1.15 var(--hand);color:var(--ink);background:var(--hl);border:0;border-bottom:3px dashed var(--ink);padding:0 12px;cursor:pointer;min-height:0}
+#hdr .hl2{font-size:clamp(16px,1.8vw,20px);font-weight:400;color:var(--mut);flex-basis:auto}
 
 .beeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;background:var(--paper,#fffdf7);border:2px solid var(--ink,#2b2a38);border-radius:4px;padding:4px 12px 4px 4px;box-shadow:3px 3px 0 rgba(43,42,56,.22);cursor:pointer;font:700 15px/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:var(--ink,#2b2a38);transform:rotate(-1.5deg)}
 .beeBtn svg{width:44px;height:44px}
@@ -294,7 +297,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 8</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 9</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -450,7 +453,7 @@ const AK=()=>'l'+L.n;
 const rAudio=()=>{const has=!!CFG.audio[AK()],a=$('#chantAudio');a.hidden=!has;if(has&&a.getAttribute('src')!==CFG.audio[AK()])a.src=CFG.audio[AK()];$('#chantTTS').hidden=has;
 };
 const render=()=>{stopChant();
-$('#hdr').innerHTML=`<h1>Phonics 回家練習</h1><p>第 ${L.n} 堂：${esc(L.sub)}</p>${CODE?`<div class="me">練習的人：<button class="swap nm" type="button" title="點名字可以換人">${esc(localStorage.getItem('bwb-name')||CODE)}</button></div>`:''}${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
+$('#hdr').innerHTML=`<h1 class="hrow"><span class="ttl">Phonics 回家練習</span>${CODE?`<button class="swap hnm" type="button" title="點名字可以換人">${esc(localStorage.getItem('bwb-name')||CODE)}</button>`:''}<span class="hl2">第 ${L.n} 堂：${esc(L.sub)}</span></h1>${OPEN.length>1?`<nav class="lessons">${OPEN.map(x=>x.n>(CFG.open||1)?`<button class="lk" disabled aria-label="第 ${x.n} 堂還沒開放">第 ${x.n} 堂<small>上完課就會開放</small></button>`:`<button data-l="${x.n}" class="${x.n===L.n?'on':''}">第 ${x.n} 堂<small>${esc(x.title)}</small></button>`).join('')}</nav>`:''}`;
 $('#chantTitle').textContent='韻文：'+L.chantTitle;$('#chant').innerHTML=chantHTMLOf(L);
 MODE=sndCards(L).length?'snd':'quiz';rModes();rMode();rAudio()};
 $('#hdr').onclick=e=>{const b=e.target.closest('[data-l]');if(b){location.hash='l'+b.dataset.l}};
