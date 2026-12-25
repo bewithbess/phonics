@@ -26,7 +26,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225110050">
+<meta name="bwb-version" content="20261225110803">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -294,7 +294,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 7</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 8</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -549,7 +549,8 @@ let BEE={v:1,at:0,g:0,p:0,pick:'happy',seen:['happy']};
 try{const r=JSON.parse(localStorage.getItem(LK));if(r&&r.v===1)BEE=Object.assign(BEE,r)}catch(e){}
 if(['rain','cap','grad'].includes(BEE.pick))BEE.pick=BEE.pick==='grad'?'school':BEE.pick==='cap'?'excited':'happy';
 BEE.seen=(BEE.seen||[]).map(k=>k==='grad'?'school':k==='cap'?'excited':k);
-const total=()=>(+BEE.g||0)+(+BEE.p||0);
+const total=()=>window.BWB_TEST?999:(+BEE.g||0)+(+BEE.p||0);
+if(window.BWB_TEST)BEE.seen=BEE_LOOKS.map(x=>x[0]);
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(BEE))}catch(e){}};
 let pushT=null;
 const push=()=>{BEE.at=Date.now();keep();if(!A)return;clearTimeout(pushT);pushT=setTimeout(()=>{fetch(A,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'bee',action:'save',code:C,progress:BEE})}).catch(()=>{})},1500)};
