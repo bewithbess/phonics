@@ -41,7 +41,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225153201">
+<meta name="bwb-version" content="20261225153227">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -271,7 +271,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .beeWall .pts b{color:var(--ink,#2b2a38);font-size:22px;background:#ffe36e;padding:0 8px}
 .beeWall .pts{margin:0 0 6px}
 .beeWall .pts.nx{margin-bottom:10px}
-.beeWall .how{margin:0 0 12px;padding-left:1.2em;color:var(--mut,#706a5c);font-size:15px;line-height:1.6}
+.beeWall .how{margin:0 0 12px;color:var(--mut,#706a5c);font-size:15px;line-height:1.6}
 .beeWall .x{position:absolute;top:10px;right:12px;border:2px solid var(--ink,#2b2a38);background:var(--paper,#fffdf7);width:40px;height:40px;font-size:22px;cursor:pointer;border-radius:3px}
 .beeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .pol{background:#fff;border:1.5px solid #d8ccb4;padding:10px 10px 8px;box-shadow:2px 3px 0 rgba(43,42,56,.15);text-align:center;cursor:pointer;position:relative;transition:transform .15s;font:inherit;color:inherit}
@@ -315,7 +315,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 20</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 21</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -594,7 +594,7 @@ const drawBtn=()=>{const pk=BEE.pick||'happy';btn.innerHTML=`${beeSVG(pk)}<span>
  const br=document.querySelector('#brand svg.bb');if(br)br.outerHTML=sv.replace('<svg ','<svg class="bb" ');
  try{document.documentElement.style.setProperty('--bbh','url("data:image/svg+xml,'+encodeURIComponent(sv.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))+'")')}catch(e){}};
 const drawWall=()=>{const t=total(),locked=BEE_LOOKS.filter(x=>x[2]>t),near=locked.length?locked[0][0]:'';
- wall.innerHTML=`<div class="box"><button class="x" type="button" aria-label="關閉">×</button><h2>小B 拍立得牆</h2>${window.BWB_TEST?`<p class="pts">測試帳號：小B 全部解鎖，點數不會記錄。</p>`:`<p class="pts">我的點數：文法 <b>${+BEE.g||0}</b> 點＋Phonics <b>${+BEE.p||0}</b> 點<span style="white-space:nowrap">＝<b>${t}</b> 點</span></p><p class="pts nx">${locked.length?`下一個小B 還差 <b>${locked[0][2]-t}</b> 點`:'所有小B 都解鎖了，太厲害了！'}</p>`}<ul class="how"><li>每關遊戲拿到的星星，1 顆＝1 點（每關最多 3 顆）</li><li>Phonics 發音卡做完一堂＝1 點</li><li>同一關重玩只算最好的一次</li></ul><p class="pts">點一張已解鎖的照片，換成「我的小B」。</p><div class="beeGrid">${BEE_LOOKS.map(([k,nm,need])=>need>t?`<div class="pol lock${k===near?' near':''}"><div class="ph">${beeSVG('lock')}</div><div class="cap">神秘小B<div class="need">還差 ${need-t} 點</div></div></div>`:`<button class="pol${BEE.pick===k?' on':''}" type="button" data-pick="${k}"><div class="ph">${beeSVG(k)}</div><div class="cap">${nm}</div></button>`).join('')}</div></div>`};
+ wall.innerHTML=`<div class="box"><button class="x" type="button" aria-label="關閉">×</button><h2>小B 拍立得牆</h2>${window.BWB_TEST?`<p class="pts">測試帳號：小B 全部解鎖，點數不會記錄。</p>`:`<p class="pts">我的點數：文法 <b>${+BEE.g||0}</b> 點＋Phonics <b>${+BEE.p||0}</b> 點<span style="white-space:nowrap">＝<b>${t}</b> 點</span></p><p class="pts nx">${locked.length?`下一個小B 還差 <b>${locked[0][2]-t}</b> 點`:'所有小B 都解鎖了，太厲害了！'}</p>`}<p class="how">★ 一顆＝1 點，發音卡做完一堂＝1 點。點已解鎖的照片可以換「我的小B」。</p><div class="beeGrid">${BEE_LOOKS.map(([k,nm,need])=>need>t?`<div class="pol lock${k===near?' near':''}"><div class="ph">${beeSVG('lock')}</div><div class="cap">神秘小B<div class="need">還差 ${need-t} 點</div></div></div>`:`<button class="pol${BEE.pick===k?' on':''}" type="button" data-pick="${k}"><div class="ph">${beeSVG(k)}</div><div class="cap">${nm}</div></button>`).join('')}</div></div>`};
 btn.onclick=()=>{drawWall();wall.hidden=false};
 const openWall=()=>{drawWall();wall.hidden=false};
 document.addEventListener('click',e=>{const h=e.target.closest('#hiBB');if(h){e.preventDefault();openWall()}});
