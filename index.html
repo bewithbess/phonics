@@ -12,6 +12,9 @@
    if(k==='bwb-queue'||k==='bwb-ph-queue'||(c&&(k.indexOf('bwb-p-'+c)===0||k.indexOf('bwb-ph-p-'+c)===0||k==='bwb-bee-'+c)))localStorage.removeItem(k)});
  }catch(e){}}
  var F=window.fetch;
+ if(/[?&]clear\b/.test(location.search)){var cc=localStorage.getItem('bwb-code')||'',CC=cc.toUpperCase(),nn=localStorage.getItem('bwb-name')||cc;
+  if(cc&&confirm('只清除這台裝置裡「'+nn+'」的紀錄嗎？\n試算表裡的紀錄不會動。')){try{Object.keys(localStorage).forEach(function(k){if(k==='bwb-queue'||k==='bwb-ph-queue'||k.indexOf('bwb-p-'+cc)===0||k.indexOf('bwb-ph-p-'+cc)===0||k.indexOf('bwb-p-'+CC)===0||k.indexOf('bwb-ph-p-'+CC)===0||k==='bwb-bee-'+cc||k==='bwb-bee-'+CC||k==='bwb-code'||k==='bwb-name')localStorage.removeItem(k)})}catch(e){}alert('已清除這台裝置的紀錄，也登出了。');}
+  location.replace(location.pathname);return}
  if(/[?&]reset\b/.test(location.search)){
   var A0=window.__BWB_API||'',c0=localStorage.getItem('bwb-code')||'',n0=localStorage.getItem('bwb-name')||c0,CU=c0.toUpperCase();
   var done0=function(){location.replace(location.pathname+location.hash)};
@@ -38,7 +41,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225141910">
+<meta name="bwb-version" content="20261225142118">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -309,7 +312,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 13</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 14</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
