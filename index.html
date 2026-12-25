@@ -26,7 +26,7 @@
 
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225141234">
+<meta name="bwb-version" content="20261225141456">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -297,7 +297,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 11</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 12</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -494,7 +494,7 @@ const rChain=box=>{const ch=words(L.chain||'');if(ch.length<2){box.innerHTML='<d
  box.onclick=e=>{const t=e.target;if(t.closest('.again')){rChain(box);return}if(t.closest('.cnext')){next();return}if(done)return;
   const p=t.closest('[data-pos]');if(p){sel=+p.dataset.pos;draw();return}
   const l=t.closest('[data-let]');if(l&&sel>=0){const tg=graph(ch[i]),pos=tg.findIndex((x,k)=>x!==cur[k]);
-   if(sel===pos&&l.dataset.let===tg[pos]){if(!tries)score++;cur=tg;done=true;draw('答對了！是 '+ch[i],true);say(ch[i]);if(i===ch.length-1)homeLog('換字遊戲',score,ch.length-1,miss)}
+   if(sel===pos&&l.dataset.let===tg[pos]){if(!tries)score++;cur=tg;done=true;draw('答對了！是 '+ch[i],true);if(i===ch.length-1)homeLog('換字遊戲',score,ch.length-1,miss)}
    else{tries++;if(!miss.includes(ch[i]))miss.push(ch[i]);if(tries>=2){cur=tg;done=true;draw('答案是 '+ch[i]+'，換的是第 '+(pos+1)+' 格',false);say(ch[i]);if(i===ch.length-1)homeLog('換字遊戲',score,ch.length-1,miss)}else{sel=-1;draw('再聽一次，想想看是哪一個音不一樣？',false)}}}};
  draw();setTimeout(()=>say(ch[1]),300)};
 const rDict=box=>{const ws=shuffle(words(L.dict||''));if(!ws.length){box.innerHTML='<div class="qcard"><p>這一堂沒有聽寫。</p></div>';return}
@@ -503,7 +503,7 @@ const rDict=box=>{const ws=shuffle(words(L.dict||''));if(!ws.length){box.innerHT
   box.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 聽寫</b><span class="qc">${i+1} / ${ws.length}</span></div><div class="qcard"><p class="qtype">聽聽看，把聽到的字拼出來</p><button class="play" data-say="${ws[i]}">播放</button><input class="dinput" id="dIn" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" ${done?'disabled':''} aria-label="拼出你聽到的字"><p class="fb ${ok===true?'right':ok===false?'wrong':''}">${msg||''}</p>${done?`<button class="btn dnext">${i===ws.length-1?'看成績':'下一題'}</button>`:`<button class="btn dcheck">檢查</button>`}</div>`;
   const inp=box.querySelector('#dIn');if(inp&&!done){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')check()}}};
  const check=()=>{const inp=box.querySelector('#dIn');const v=(inp.value||'').trim().toLowerCase();if(!v)return;const w=ws[i];
-  if(v===w||isHomo(w,v)){if(!tries)score++;done=true;draw(v===w?'答對了！':`答對了！${v} 和 ${w} 念法一樣，這題要的是 ${w}${typeof allMean!=='undefined'&&allMean[w]?'（'+allMean[w]+'）':''}。`,true);say(w)}else{tries++;if(!miss.includes(w))miss.push(w);if(tries>=2){done=true;draw('正確答案是 '+w,false);say(w)}else{draw('再聽一次，一個音一個音拼拼看',false);box.querySelector('#dIn').value=v}}
+  if(v===w||isHomo(w,v)){if(!tries)score++;done=true;draw(v===w?'答對了！':`答對了！${v} 和 ${w} 念法一樣，這題要的是 ${w}${typeof allMean!=='undefined'&&allMean[w]?'（'+allMean[w]+'）':''}。`,true)}else{tries++;if(!miss.includes(w))miss.push(w);if(tries>=2){done=true;draw('正確答案是 '+w,false);say(w)}else{draw('再聽一次，一個音一個音拼拼看',false);box.querySelector('#dIn').value=v}}
   if(done&&i===ws.length-1)homeLog('聽寫',score,ws.length,miss)};
  box.onclick=e=>{const t=e.target;if(t.closest('.again')){rDict(box);return}if(t.closest('.dcheck')){check();return}if(t.closest('.dnext')){i++;tries=0;done=false;draw();if(i<ws.length)setTimeout(()=>say(ws[i]),300)}};
  draw();setTimeout(()=>say(ws[0]),300)};
