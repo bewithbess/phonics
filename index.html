@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225101947">
+<meta name="bwb-version" content="20261225102056">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -190,11 +190,12 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .modes button{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px;padding:8px 16px;min-height:46px;font-weight:700;font-size:17px;box-shadow:2px 2px 0 rgba(43,42,56,.15);cursor:pointer}
 .modes button.on{background:var(--hl);transform:rotate(-2deg) translateY(-2px);box-shadow:3px 3px 0 rgba(43,42,56,.25)}
 .hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;width:100%;text-align:left}
-.hcard{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:14px;box-shadow:3px 3px 0 rgba(43,42,56,.15)}
+.hcard{display:flex;flex-direction:column;gap:6px;background:var(--paper);border:2px solid var(--ink);border-radius:4px;padding:14px;box-shadow:3px 3px 0 rgba(43,42,56,.15)}
+.htop{display:flex;gap:14px;align-items:center}
 .hcard .tile{font-size:46px;flex:none;cursor:pointer}
 .hcard .tile.wide{width:auto;padding:0 .15em}
 .hcard b{font-size:22px;color:var(--v,#b5405a)}
-.hcard p{margin:4px 0 0;font-size:15px;line-height:1.55}
+.hcard p{margin:6px 0 0;font-size:15px;line-height:1.55}
 .hcard.heard{background:#f3f9ef}
 .exw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px}
 .exw .chip{font-family:var(--hand);font-size:22px;font-weight:400;min-height:40px;padding:4px 12px}
@@ -414,7 +415,7 @@ const sndAll=L=>[...(L.mouth||[]),...((L.rule&&L.rule.cards)||[])].filter(m=>m.i
 const sndCards=L=>{const a=sndAll(L);return a.length&&a.every(m=>PAUD[m.ipa])?a:[]};
 const rSnd=box=>{const cs=sndCards(L);if(!cs.length){box.innerHTML='<div class="qcard"><p>這一堂的發音卡還在準備中，先去做 10 題練習吧！</p></div>';return}
  const heard=new Set();
- box.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 發音卡</b><span class="qc">0 / ${cs.length}</span></div><div class="qcard" style="justify-items:stretch;align-content:start"><p class="qtype" style="margin:0">點方塊或按鈕聽發音，跟著唸三次。每張都聽過就完成了！</p><div class="hcards">${cs.map((m,i)=>`<div class="hcard" data-i="${i}"><span class="tile ${m.c||tcls(m.v)}${String(m.v).length>1?' wide':''}" data-say="${esc(m.ipa)}">${esc(m.v)}</span><div><b>${esc(m.ipa)}</b>${mouthBtns(m.ipa)}<p>${esc(m.tip||'')}</p>${(EXW[L.n+'|'+m.ipa+'|'+m.v]||'').split(' ').filter(Boolean).length?`<div class="exw"><span>例字：</span>${EXW[L.n+'|'+m.ipa+'|'+m.v].split(' ').slice(0,2).map(w=>`<button class="chip" data-say="${w}">${w}</button>`).join('')}</div>`:''}</div></div>`).join('')}</div><p class="fb" id="sndFb"></p></div>`;
+ box.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 發音卡</b><span class="qc">0 / ${cs.length}</span></div><div class="qcard" style="justify-items:stretch;align-content:start"><p class="qtype" style="margin:0">點方塊或按鈕聽發音，跟著唸三次。每張都聽過就完成了！</p><div class="hcards">${cs.map((m,i)=>`<div class="hcard" data-i="${i}"><div class="htop"><span class="tile ${m.c||tcls(m.v)}${String(m.v).length>1?' wide':''}" data-say="${esc(m.ipa)}">${esc(m.v)}</span><div><b>${esc(m.ipa)}</b>${mouthBtns(m.ipa)}</div></div><p>${esc(m.tip||'')}</p>${(EXW[L.n+'|'+m.ipa+'|'+m.v]||'').split(' ').filter(Boolean).length?`<div class="exw"><span>例字：</span>${EXW[L.n+'|'+m.ipa+'|'+m.v].split(' ').slice(0,2).map(w=>`<button class="chip" data-say="${w}">${w}</button>`).join('')}</div>`:''}</div>`).join('')}</div><p class="fb" id="sndFb"></p></div>`;
  box.onclick=e=>{const t=e.target.closest('[data-say]');if(!t)return;const c=t.closest('.hcard');if(!c)return;c.classList.add('heard');heard.add(c.dataset.i);box.querySelector('.qc').textContent=`${heard.size} / ${cs.length}`;
   if(heard.size===cs.length&&!box.dataset.done){box.dataset.done=1;const fb=box.querySelector('#sndFb');fb.className='fb right';fb.textContent='每個音都聽過了，很棒！記得跟著唸喔！';homeLog('發音卡',cs.length,cs.length,[])}}};
 const rChain=box=>{const ch=words(L.chain||'');if(ch.length<2){box.innerHTML='<div class="qcard"><p>這一堂沒有換字遊戲。</p></div>';return}
