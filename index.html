@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225102056">
+<meta name="bwb-version" content="20261225102855">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -217,6 +217,37 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
 .me{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:var(--mut)}
 .me b{background:var(--hl);color:var(--ink);padding:0 8px;font-family:var(--hand);font-size:20px;font-weight:400}
 .me button.nm{border:0;background:var(--hl);color:var(--ink);padding:0 10px;font-family:var(--hand);font-size:20px;cursor:pointer;border-bottom:2px dashed var(--ink)}
+
+.beeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:6px;background:var(--paper,#fffdf7);border:2px solid var(--ink,#2b2a38);border-radius:4px;padding:4px 12px 4px 4px;box-shadow:3px 3px 0 rgba(43,42,56,.22);cursor:pointer;font:700 15px/1.2 "PingFang TC","Noto Sans TC",sans-serif;color:var(--ink,#2b2a38);transform:rotate(-1.5deg)}
+.beeBtn svg{width:44px;height:44px}
+.beeBtn b{display:block;font-size:12px;font-weight:400;color:var(--mut,#706a5c)}
+@media (max-width:760px){.beeBtn{bottom:calc(84px + env(safe-area-inset-bottom))}}
+.beeWall{position:fixed;inset:0;z-index:90;background:rgba(43,42,56,.5);display:grid;place-items:center;padding:16px;overflow:auto}
+.beeWall[hidden]{display:none}
+.beeWall .box{background:var(--paper,#fffdf7);max-width:860px;width:100%;padding:22px 20px 24px;box-shadow:5px 6px 0 rgba(43,42,56,.25);position:relative;max-height:calc(100vh - 32px);overflow:auto}
+.beeWall h2{margin:0 0 4px;font-size:26px}
+.beeWall .pts{margin:0 0 14px;color:var(--mut,#706a5c);font-size:16px}
+.beeWall .pts b{color:var(--ink,#2b2a38);font-size:22px;background:#ffe36e;padding:0 8px}
+.beeWall .x{position:absolute;top:10px;right:12px;border:2px solid var(--ink,#2b2a38);background:var(--paper,#fffdf7);width:40px;height:40px;font-size:22px;cursor:pointer;border-radius:3px}
+.beeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.pol{background:#fff;border:1.5px solid #d8ccb4;padding:10px 10px 8px;box-shadow:2px 3px 0 rgba(43,42,56,.15);text-align:center;cursor:pointer;position:relative;transition:transform .15s;font:inherit;color:inherit}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(1.6deg)}
+.pol .ph{background:#f4ecdc;aspect-ratio:1;display:grid;place-items:center}
+.pol .ph svg{width:86%;height:86%}
+.pol .cap{margin-top:8px;font-weight:700;font-size:15px}
+.pol .need{font-size:13px;color:var(--mut,#706a5c);font-weight:400}
+.pol.lock{cursor:default}
+.pol.lock .ph{background:#e9e2d3}
+.pol.near{outline:3px dashed #c2412f;outline-offset:3px}
+.pol.on::after{content:"我的小B";position:absolute;top:-10px;right:-8px;background:#c2412f;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;transform:rotate(6deg)}
+.beeNew{position:fixed;inset:0;z-index:95;background:rgba(43,42,56,.55);display:grid;place-items:center;padding:16px}
+.beeNew[hidden]{display:none}
+.beeNew .beeCard{background:#fff;padding:16px 16px 14px;width:min(300px,90vw);text-align:center;box-shadow:5px 6px 0 rgba(43,42,56,.3);animation:beeFlip .6s ease}
+.beeNew .beeCard .ph{background:#f4ecdc;aspect-ratio:1;display:grid;place-items:center}
+.beeNew .beeCard svg{width:86%;height:86%}
+.beeNew h3{margin:12px 0 4px;font-size:22px}
+.beeNew p{margin:0 0 12px;color:var(--mut,#706a5c)}
+@keyframes beeFlip{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -240,7 +271,7 @@ button:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
     <p class="muted" id="best" style="margin-top:8px"></p>
   </aside>
 </div>
-<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 5</p>
+<p style="text-align:center;color:var(--mut);font-size:12px;margin:0 0 70px">2026-12-25 版本 6</p>
 <div class="toast" id="toast" data-own></div>
 <script type="application/json" id="pageData" data-own>{"open":2,"audio":{}}</script>
 <script data-own>
@@ -405,7 +436,7 @@ addEventListener('hashchange',route);
 $('#chantTTS').onclick=()=>playChant(L,$('#chant'),null,'');
 
 /* home extras: modes, sound cards, chain game, dictation */
-const homeLog=(act,s,n,wrong)=>{const r=n?s/n:1;logEvent({lesson:'發音 第 '+L.n+' 堂',act,score:r,stars:starsOf(r),wrong:wrong||[]})};
+const homeLog=(act,s,n,wrong)=>{const r=n?s/n:1;logEvent({lesson:'發音 第 '+L.n+' 堂',act,score:r,stars:starsOf(r),wrong:wrong||[]});PS.m=PS.m||{};const k=PS.m[L.n]||(PS.m[L.n]={});if(k[act]==null||r>k[act]){k[act]=r;savePS()}};
 let MODE='snd';
 const MODES=[['snd','發音卡'],['quiz','10 題練習'],['chain','換字遊戲'],['dict','聽寫']];
 const rModes=()=>{$('#modes').innerHTML=MODES.map(([k,t])=>`<button data-mode="${k}" class="${k===MODE?'on':''}">${t}</button>`).join('')};
@@ -469,6 +500,58 @@ const rMode=()=>{const box=$('#quizBox');box.onclick=null;delete box.dataset.don
  addEventListener('online',flushLog);
 })();
 route();
+window.__beeField='p';window.__beePoints=()=>{let t=0;Object.values(PS.best||{}).forEach(v=>t+=starsOf((+v||0)/10));Object.values(PS.m||{}).forEach(m=>{if(m['發音卡'])t+=1;['換字遊戲','聽寫'].forEach(k=>{if(m[k]!=null)t+=starsOf(m[k])})});return t};
+
+/* bee-wall */
+(()=>{
+const BEE_LOOKS=[['happy','開心小B',0],['wink','眨眼小B',3],['laugh','大笑小B',8],['shy','害羞小B',15],['rain','撐傘小B',25],['music','耳機小B',40],['cap','小學生小B',60],['grad','畢業小B',90]];
+const K='#2b2a38';
+const beeSVG=k=>{const st=`stroke="${K}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+ if(k==='lock')return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 24C79 24 92 44 92 64C92 84 74 91 50 91C26 91 8 84 8 64C8 44 21 24 50 24Z" fill="${K}" opacity=".22"/><path d="M52 25q-1-8 3-13" ${st} opacity=".3"/><text x="50" y="72" text-anchor="middle" font-size="34" font-weight="700" fill="#fff" font-family="sans-serif">?</text></svg>`;
+ let eyes=`<circle cx="37" cy="57" r="4" fill="${K}"/><circle cx="63" cy="57" r="4" fill="${K}"/>`,mouth=`<path d="M44.5 66q2.75 3.5 5.5 0q2.75 3.5 5.5 0" ${st}/>`,blush=`<circle cx="26" cy="66" r="6" fill="#ffa3b3"/><circle cx="74" cy="66" r="6" fill="#ffa3b3"/>`,top='',back='',extra='';
+ if(k==='wink'){eyes=`<path d="M32 57q5-5 10 0" ${st} stroke-width="2.8"/><circle cx="63" cy="57" r="4" fill="${K}"/>`}
+ if(k==='laugh'){eyes=`<path d="M32 58q5-6 10 0M58 58q5-6 10 0" ${st} stroke-width="2.8"/>`;mouth=`<path d="M42 65h16q0 10-8 10t-8-10z" fill="${K}"/><path d="M45.5 71q4.5 3 9 0" fill="#ff8fa3"/>`}
+ if(k==='shy'){eyes=`<path d="M33 58q4 3 8 0M59 58q4 3 8 0" ${st}/>`;mouth=`<path d="M47 68q3 2 6 0" ${st}/>`;blush=`<ellipse cx="25" cy="66" rx="9" ry="6" fill="#ff8fa3"/><ellipse cx="75" cy="66" rx="9" ry="6" fill="#ff8fa3"/><path d="M20 63l4 5M25 62l4 5M71 62l4 5M76 63l4 5" stroke="#d9667c" stroke-width="1.6" stroke-linecap="round"/>`}
+ if(k==='rain'){top=`<path d="M8 27q42-34 84 0z" fill="#8fc7ff" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 27q7-5 14 0q7-5 14 0q7-5 14 0q7-5 14 0q7-5 14 0q7-5 14 0" ${st} stroke-width="2"/><path d="M50 10v-5" ${st}/><path d="M36 14q14-6 28 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>`;extra=`<path d="M4 44q-2.5 6 0 8q2.5-2 0-8zM96 50q-2.5 6 0 8q2.5-2 0-8zM9 60q-2.5 6 0 8q2.5-2 0-8z" fill="#8fc7ff" stroke="${K}" stroke-width="1.4"/>`}
+ if(k==='music'){top=`<path d="M14 56q0-38 36-38t36 38" ${st} stroke-width="5"/><rect x="5" y="50" width="13" height="20" rx="5" fill="#d3b2f3" stroke="${K}" stroke-width="2.2"/><rect x="82" y="50" width="13" height="20" rx="5" fill="#d3b2f3" stroke="${K}" stroke-width="2.2"/>`;extra=`<path d="M86 14v14" ${st}/><ellipse cx="82.5" cy="28.5" rx="4" ry="3" fill="${K}"/><path d="M86 14l7 3" ${st}/>`}
+ if(k==='cap'){top=`<path d="M26 34q24-26 48 0z" fill="#ffd23f" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 34h56" ${st} stroke-width="3"/><circle cx="50" cy="18" r="3" fill="#ffd23f" stroke="${K}" stroke-width="1.8"/>`}
+ if(k==='grad'){top=`<path d="M50 9l36 12-36 12-36-12z" fill="${K}"/><path d="M30 26v8q20 8 40 0v-8" fill="${K}"/><path d="M86 21v16" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/><circle cx="86" cy="39" r="3.2" fill="#ffd23f"/>`;eyes=`<path d="M32 58q5-6 10 0M58 58q5-6 10 0" ${st} stroke-width="2.8"/>`}
+ const sprout=(k==='cap'||k==='grad'||k==='rain')?'':`<path d="M52 25q-1-8 3-13" ${st}/><path d="M55 13c4-8 14-9 17-7c-2 8-11 11-17 7z" fill="#8fdcc0" stroke="${K}" stroke-width="2"/><path d="M53 16c-4-6-11-6-13-4c2 6 8 7 13 4z" fill="#b6ead2" stroke="${K}" stroke-width="2"/>`;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<path d="M53 27C82 27 95 47 95 67C95 87 77 94 53 94C29 94 11 87 11 67C11 47 24 27 53 27Z" fill="${K}" opacity=".15"/>${sprout}<path d="M50 24C79 24 92 44 92 64C92 84 74 91 50 91C26 91 8 84 8 64C8 44 21 24 50 24Z" fill="#fffdf7" stroke="${K}" stroke-width="2.2"/><path d="M50 29C74 29 86 46 86 63C86 80 71 86 50 86C29 86 14 80 14 63C14 46 26 29 50 29Z" fill="none" stroke="${K}" stroke-width="1.3" stroke-dasharray="3 3" opacity=".7"/>${blush}${eyes}${mouth}${top}${extra}</svg>`};
+const C=(typeof CODE!=='undefined'?CODE:'')||'',A=(typeof API!=='undefined'?API:'')||'';
+if(!C)return;
+const LK='bwb-bee-'+C;
+let BEE={v:1,at:0,g:0,p:0,pick:'happy',seen:['happy']};
+try{const r=JSON.parse(localStorage.getItem(LK));if(r&&r.v===1)BEE=Object.assign(BEE,r)}catch(e){}
+const total=()=>(+BEE.g||0)+(+BEE.p||0);
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(BEE))}catch(e){}};
+let pushT=null;
+const push=()=>{BEE.at=Date.now();keep();if(!A)return;clearTimeout(pushT);pushT=setTimeout(()=>{fetch(A,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({site:'bee',action:'save',code:C,progress:BEE})}).catch(()=>{})},1500)};
+const btn=document.createElement('button');btn.className='beeBtn';btn.type='button';btn.setAttribute('aria-label','小B 拍立得牆');document.body.appendChild(btn);
+const wall=document.createElement('div');wall.className='beeWall';wall.hidden=true;document.body.appendChild(wall);
+const pop=document.createElement('div');pop.className='beeNew';pop.hidden=true;document.body.appendChild(pop);
+let lastPick='';
+const drawBtn=()=>{const pk=BEE.pick||'happy';btn.innerHTML=`${beeSVG(pk)}<span>小B 牆<b>${total()} 點</b></span>`;
+ if(pk===lastPick)return;lastPick=pk;const sv=beeSVG(pk);
+ const hb=document.getElementById('hiBB');if(hb)hb.innerHTML=sv.replace('<svg ','<svg class="bb" ');
+ const br=document.querySelector('#brand svg.bb');if(br)br.outerHTML=sv.replace('<svg ','<svg class="bb" ');
+ try{document.documentElement.style.setProperty('--bbh','url("data:image/svg+xml,'+encodeURIComponent(sv.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))+'")')}catch(e){}};
+const drawWall=()=>{const t=total(),locked=BEE_LOOKS.filter(x=>x[2]>t),near=locked.length?locked[0][0]:'';
+ wall.innerHTML=`<div class="box"><button class="x" type="button" aria-label="關閉">×</button><h2>小B 拍立得牆</h2><p class="pts">我的點數：<b>${t}</b>　練習拿到的星星就是點數，集滿就能解鎖新的小B！點一張已解鎖的照片，換成「我的小B」。</p><div class="beeGrid">${BEE_LOOKS.map(([k,nm,need])=>need>t?`<div class="pol lock${k===near?' near':''}"><div class="ph">${beeSVG('lock')}</div><div class="cap">神秘小B<div class="need">還差 ${need-t} 點</div></div></div>`:`<button class="pol${BEE.pick===k?' on':''}" type="button" data-pick="${k}"><div class="ph">${beeSVG(k)}</div><div class="cap">${nm}</div></button>`).join('')}</div></div>`};
+btn.onclick=()=>{drawWall();wall.hidden=false};
+wall.onclick=e=>{if(e.target===wall||e.target.closest('.x')){wall.hidden=true;return}const p=e.target.closest('[data-pick]');if(p){BEE.pick=p.dataset.pick;push();drawWall();drawBtn()}};
+let queue=[];
+const showNext=()=>{if(!queue.length){pop.hidden=true;return}const [k,nm]=queue.shift();pop.innerHTML=`<div class="beeCard"><div class="ph">${beeSVG(k)}</div><h3>解鎖新的小B！</h3><p>${nm}</p><button class="btn" type="button" data-use="${k}">換成我的小B</button> <button class="btn ghost" type="button" data-ok>好</button></div>`;pop.hidden=false};
+pop.onclick=e=>{const u=e.target.closest('[data-use]');if(u){BEE.pick=u.dataset.use;push();drawBtn();showNext();return}if(e.target.closest('[data-ok]')||e.target===pop)showNext()};
+const checkNew=()=>{const t=total(),seen=new Set(BEE.seen||[]);let n=false;BEE_LOOKS.forEach(([k,nm,need])=>{if(need<=t&&!seen.has(k)){seen.add(k);queue.push([k,nm]);n=true}});if(n){BEE.seen=[...seen];push();if(pop.hidden)showNext()}};
+const FIELD=window.__beeField,POINTS=window.__beePoints;
+let synced=!A;
+const tick=()=>{if(!POINTS)return;let p=0;try{p=POINTS()}catch(e){return}if(p!==BEE[FIELD]){BEE[FIELD]=p;push()}drawBtn();if(synced)checkNew()};
+drawBtn();
+if(A){fetch(A+'?site=bee&code='+encodeURIComponent(C)).then(r=>r.json()).then(r=>{const x=r&&r.progress;if(x&&x.v===1){const other=FIELD==='g'?'p':'g';BEE[other]=+x[other]||0;if((x.at||0)>(BEE.at||0)&&x.pick)BEE.pick=x.pick;BEE.seen=[...new Set([...(BEE.seen||[]),...(x.seen||[])])]}synced=true;tick()}).catch(()=>{synced=true;tick()})}
+tick();setInterval(tick,2500);
+})();
+/* /bee-wall */
 
 }
 </script>
