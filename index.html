@@ -3,7 +3,7 @@
 <head>
 <meta data-own charset="utf-8">
 <meta data-own name="viewport" content="width=device-width, initial-scale=1">
-<meta name="bwb-version" content="20261225100907">
+<meta name="bwb-version" content="20261225101509">
 <title data-own>Phonics 回家練習</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -328,7 +328,7 @@ const setFor=(f,i)=>{const g=G[f],vi=g.findIndex(isV),VS=[...L.vowels].concat(L.
 let tries=0;while(Q.filter(q=>q.t==='swap').length<2&&tries++<500){const f=pick(P),fg=G[f],i=Math.floor(Math.random()*fg.length);if(i===fg.length-1&&fg[i]==='e')continue;const c=OP.filter(x=>oneOff(f,x)===i);if(!c.length)continue;const w=pick(c);if(Q.some(q=>q.w===w))continue;
 const c1=setFor(f,i).filter(t=>t!==fg[i]&&t!==G[w][i]),others=fg.map((t,j)=>j).filter(j=>j!==i);if(!c1.length||!others.length)continue;const oi=pick(others),c2=setFor(f,oi).filter(t=>t!==fg[oi]);if(!c2.length)continue;
 const so=shuffle([{p:i,l:G[w][i]},{p:i,l:pick(c1)},{p:oi,l:pick(c2)}]);Q.push({t:'swap',w,from:f,fg,opts:so,ci:so.findIndex(o=>o.p===i&&o.l===G[w][i])})}
-for(let i=0;i<3;i++){const w=nx(),g=G[w],ex=shuffle(ONS(L).concat(COS(L)).filter(t=>!g.includes(t))).slice(0,2);Q.push({t:'spell',w,g,tiles:shuffle([...g,...ex])})}
+for(let i=0;i<3;i++){let w=nx(),tr=0;while(Q.some(q=>q.w===w||q.from===w)&&tr++<60)w=nx();const g=G[w],ex=shuffle(ONS(L).concat(COS(L)).filter(t=>!g.includes(t))).slice(0,2);Q.push({t:'spell',w,g,tiles:shuffle([...g,...ex])})}
 return Q};
 const mountQuiz=(el,L,bestKey,onDone,bestEl)=>{let st;
 el.innerHTML=`<div class="qhead"><b>第 ${L.n} 堂 練習 10 題</b><span class="qc"></span></div><div class="bar"><i></i></div><div class="qcard"></div>`;
@@ -351,7 +351,7 @@ if(q.t==='swap')h=`<p class="qtype">聽聽看，要把哪個字母換掉，才�
 if(q.t==='spell')h=`<p class="qtype">聽聽看，用字母拼出來</p><button class="play" data-say="${q.w}">播放</button><div class="slots"></div><div class="pool"></div><button class="btn spcheck" disabled>檢查</button>`;
 card.innerHTML=h+`<p class="fb"></p><button class="btn qnext" hidden>${i===Q.length-1?'看成績':'下一題'}</button>`;
 if(q.t==='spell')rSpell();if(sound&&q.t!=='mean'&&q.t!=='read')say(q.w)};
-const answer=(ok,w)=>{st.ans=true;if(ok)st.score++;else st.missed.push(w);const fb=q$('.fb');fb.className='fb '+(ok?'right':'wrong');fb.textContent=ok?pick(['答對了！','很棒！','完全正確！']):`正確答案是 ${w}`;q$('.qnext').hidden=false;say(w)};
+const answer=(ok,w)=>{st.ans=true;if(ok)st.score++;else st.missed.push(w);const fb=q$('.fb');fb.className='fb '+(ok?'right':'wrong');fb.textContent=ok?pick(['答對了！','很棒！','完全正確！']):`正確答案是 ${w}`;q$('.qnext').hidden=false;if(!ok)say(w)};
 card.onclick=e=>{const t=e.target;if(t.closest('.again')){start();return}
 const q=st.Q[st.i];if(!q)return;
 const o=t.closest('.opt');if(o&&!st.ans){const key=q.t==='swap'?String(q.ci):q.w;const ok=o.dataset.a===key;card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.a===key)x.classList.add('right')});if(!ok)o.classList.add('wrong');answer(ok,q.w);return}
